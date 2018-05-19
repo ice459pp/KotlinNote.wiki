@@ -57,7 +57,12 @@ interface MyInterface {
 1. 函式, 屬性, 類別, 物件和介面都可以被定義在"top-level最上層", 意思是直接宣告在package層級
 1. protected不能宣告在 "top-level"
 ```kotlin
-protected val prop: Int = 3
+
+protected val prop: Int = 3  // 編譯錯誤 protected不能宣告在top-level層
+
+fun main(args: Array<String>) {
+
+}
 ```
 1. 如果要為主要建構式冠上Visibility Modifiers，需要明確宣告constructor關鍵字
 1. local的變數不能冠上Visibility Modifiers
