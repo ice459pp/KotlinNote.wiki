@@ -37,3 +37,21 @@ class D : A, B {
     }
 }
 ```
+### (Interfaces) Properties in Interfaces
+```kotlin
+interface MyInterface {
+    val prop: Int // abstract
+
+    // 不可與backing field操作(field關鍵字)
+    val propertyWithImplementation: String
+        get() = "foo"
+
+    // 與Java不同 method可以包含內容
+    fun foo() {
+        print(prop)
+    }
+}
+```
+### Visibility Modifiers
+函式, 屬性, 類別, 物件和介面都可以被定義在"top-level最上層", 意思是直接宣告在package層級
+
