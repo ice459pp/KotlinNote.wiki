@@ -1,4 +1,4 @@
-### Late-Initialized Properties and Variables
+### (Late-Initialized) Properties and Variables
 ```kotlin
 open class Book(name: String = "") {
     lateinit var str1: String? // 編譯失敗 不可加?
@@ -9,4 +9,31 @@ open class Book(name: String = "") {
 }
 ```
 
+### (Interfaces) Resolving overriding conflicts
+```kotlin
+interface A {
+    fun foo() { print("A") }
+    fun bar()
+}
 
+interface B {
+    fun foo() { print("B") }
+    fun bar() { print("bar") }
+}
+
+class C : A {
+    override fun bar() { print("bar") }
+}
+
+class D : A, B {
+    // runtime時 這foo()是屬於class A與class B的
+    override fun foo() {
+        super<A>.foo()  // 指定執行呼叫classA的foo()
+        super<B>.foo()  // 指定執行呼叫classB的foo()
+    }
+
+    override fun bar() {
+        super<B>.bar()
+    }
+}
+```
