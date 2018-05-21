@@ -9,7 +9,7 @@ open class Book(name: String = "") {
 }
 ```
 
-### (Interfaces) Resolving overriding conflicts
+### (Interfaces) 改寫衝突
 ```kotlin
 interface A {
     fun foo() { print("A") }
@@ -37,7 +37,7 @@ class D : A, B {
     }
 }
 ```
-### (Interfaces) Properties in Interfaces
+### (Interfaces) 介面中的屬性
 ```kotlin
 interface MyInterface {
     val prop: Int // abstract
@@ -52,7 +52,7 @@ interface MyInterface {
     }
 }
 ```
-### Visibility Modifiers
+### Visibility Modifiers可視關鍵字
 1. public, protected, internal, private
 1. 函式, 屬性, 類別, 物件和介面都可以被定義在"top-level最上層", 意思是直接宣告在package層級
 1. protected不能宣告在 "top-level"
@@ -67,7 +67,7 @@ fun main(args: Array<String>) {
 1. 如果要為主要建構式冠上Visibility Modifiers，需要明確宣告constructor關鍵字
 1. local的變數不能冠上Visibility Modifiers
 
-### (Extensions)Extension Functions
+### (Extensions)Extension Functions附加函式或者附加屬性
 ```kotlin
 fun MutableList<Int>.swap(index1: Int, index2: Int) {
     val tmp = this[index1] // 'this' corresponds to the list
@@ -136,8 +136,7 @@ fun Any?.toString(): String {
 }
 ```
 
-### (Extensions) Extension Properties
-附加屬性
+### (Extensions) Extension Properties附加屬性
 1. 初始化只能靠getter或者setter來完成，不能用"="直接指派
 1. 不能操作backing field(backing field能在一般類別內操作，但附加屬性並非在類別內，故沒有所謂的backing field)
 
@@ -163,7 +162,7 @@ val <T> List<T>.lastIndex: Int
     get() = size - 1 // 編譯正確 但此處不允許與backing field操作
 ```
 
-### (Extensions) Companion Object Extensions
+### (Extensions) Companion Object伴隨物件關鍵字
 類別內部有宣告companion object, 也可以為此定義附加method或者property
 ```kotlin
 class A {
