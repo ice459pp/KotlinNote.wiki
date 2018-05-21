@@ -228,6 +228,7 @@ class C {
     }
 }
 ```
+
 ### (Extensions) 附加method也可以繼承
 ```kotlin
 open class D {
@@ -260,7 +261,9 @@ class C1 : C() {
     }
 }
 
-C().caller(D())   // prints "D.foo in C"
-C1().caller(D())  // prints "D.foo in C1" - dispatch receiver is resolved virtually
-C().caller(D1())  // prints "D.foo in C" - extension receiver is resolved statically
+fun main(args: Array<String>) {
+    C().caller(D())   // prints "D.foo in C"
+    C1().caller(D())  // prints "D.foo in C1" - dispatch receiver is resolved virtually
+    C().caller(D1())  // prints "D.foo in C" - extension receiver is resolved statically
+}
 ```
