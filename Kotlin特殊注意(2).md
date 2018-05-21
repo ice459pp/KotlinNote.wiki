@@ -28,7 +28,20 @@ fun main(args: Array<String>) {
 
     // false 因為兩人身高參數不一樣 所以就比較方面為不同的數值 但與age無關
     println("person3 == person4: ${person3.equals(person4)}")
-    
+
+
+    // 複製person 4的資訊給person 5，但person 5的age是多少
+    val person5 = person4.copy()
+
+    // 由結果可知copy()只複製了主要建構式的參數， 與Person類別的property沒有關係
+    println("person4 == person5: ${person4.equals(person5)}")
+
+    // age = 10
+    println("person4 with age ${person4.age}: ${person4}")
+
+    // copy()並未作用於property, 所以age = 0
+    println("person5 with age ${person5.age}: ${person5}")
+
 }
 ```
 
