@@ -182,5 +182,44 @@ fun main(args: Array<String>) {
     A.foo() // 宣告companion的method可透過類別名稱直接呼叫
 }
 ```
+### Dispatch Receiver與Extension Receiver
+原文
+```
+Inside a class, you can declare extensions for another class. Inside such an extension, there are multiple implicit receivers - objects members of which can be accessed without a qualifier. The instance of the class in which the extension is declared is called dispatch receiver, and the instance of the receiver type of the extension method is called extension receiver.
+```
+定義如下，假設C類別有一個foo()附加method，foo()的receiver type是類別D。
+1. dispatch receiver是一個類別C的實體，但這個類別C內部有宣告一個附加method foo()，即可稱這個C的實體為dispatch receiver。
+1. extension receiver是一個根據附加method foo()上掛著類別D的實體，即可稱這個D的實體為extension receiver。
+舉個例子
+```kotlin
+class D {
+    fun bar() { ... }
+}
 
+class C {
+    fun baz() { ... }
 
+    fun D.foo() {
+        bar()   // calls D.bar
+        baz()   // calls C.baz
+    }
+
+    fun caller(d: D) {
+        d.foo()   // call the extension function
+    }
+}
+```
+
+若成員有衝突，如method相衝突，會先以dispatch receiver的實體為優先。
+舉個例子
+```kotlin
+class D {
+}
+
+class C {
+    fun D.foo() {
+        toString()         // calls D.toString()
+        this@C.toString()  // calls C.toString()
+    }
+}
+```
