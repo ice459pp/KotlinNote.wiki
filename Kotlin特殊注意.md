@@ -163,5 +163,25 @@ val <T> List<T>.lastIndex: Int
     get() = size - 1 // 編譯正確 但此處不允許與backing field操作
 ```
 
+### (Extensions) Companion Object Extensions
+類別內部有宣告companion object, 也可以為此定義附加method或者property
+```kotlin
+class A {
+    // 要存取companion關鍵字為大寫A.Companion
+    companion object {
+    }
+}
+
+fun A.Companion.foo() {
+    println("I am foo()")
+}
+
+val A.Companion.p
+    get() = 1
+
+fun main(args: Array<String>) {
+    A.foo() // 宣告companion的method可透過類別名稱直接呼叫
+}
+```
 
 
