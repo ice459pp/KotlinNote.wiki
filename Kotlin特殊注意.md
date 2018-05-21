@@ -182,14 +182,19 @@ fun main(args: Array<String>) {
     A.foo() // 宣告companion的method可透過類別名稱直接呼叫
 }
 ```
-### Dispatch Receiver與Extension Receiver
+### (Extensions)Dispatch Receiver與Extension Receiver
 原文
 ```
-Inside a class, you can declare extensions for another class. Inside such an extension, there are multiple implicit receivers - objects members of which can be accessed without a qualifier. The instance of the class in which the extension is declared is called dispatch receiver, and the instance of the receiver type of the extension method is called extension receiver.
+Inside a class, you can declare extensions for another class. 
+Inside such an extension, there are multiple implicit receivers - 
+objects members of which can be accessed without a qualifier. 
+The instance of the class in which the extension is declared is called dispatch receiver, 
+and the instance of the receiver type of the extension method is called extension receiver.
 ```
 定義如下，假設C類別有一個foo()附加method，foo()的receiver type是類別D。
 1. dispatch receiver是一個類別C的實體，但這個類別C內部有宣告一個附加method foo()，即可稱這個C的實體為dispatch receiver。
 1. extension receiver是一個根據附加method foo()上掛著類別D的實體，即可稱這個D的實體為extension receiver。
+
 舉個例子
 ```kotlin
 class D {
@@ -222,4 +227,40 @@ class C {
         this@C.toString()  // calls C.toString()
     }
 }
+```
+### (Extensions) 附加method也可以繼承
+```kotlin
+open class D {
+}
+
+class D1 : D() {
+}
+
+open class C {
+    open fun D.foo() {
+        println("D.foo in C")
+    }
+
+    open fun D1.foo() {
+        println("D1.foo in C")
+    }
+
+    fun caller(d: D) {
+        d.foo()   // call the extension function
+    }
+}
+
+class C1 : C() {
+    override fun D.foo() {
+        println("D.foo in C1")
+    }
+
+    override fun D1.foo() {
+        println("D1.foo in C1")
+    }
+}
+
+C().caller(D())   // prints "D.foo in C"
+C1().caller(D())  // prints "D.foo in C1" - dispatch receiver is resolved virtually
+C().caller(D1())  // prints "D.foo in C" - extension receiver is resolved statically
 ```
