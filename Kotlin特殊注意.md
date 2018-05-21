@@ -138,18 +138,25 @@ fun Any?.toString(): String {
 
 ### (Extensions) Extension Properties
 附加屬性
+1. 初始化只能靠getter或者setter來完成，不能用"="直接指派
+1. 不能操作backing field(backing field能在一般類別內操作，但附加屬性並非在類別內，故沒有所謂的backing field)
+
 ```kotlin
 class A {
 }
 
-var A.p1: Int = 0 // 編譯錯誤 附加屬性不允許初始化
-val A.p2: Int = 0 // 編譯錯誤 附加屬性不允許初始化
+var A.p1: Int = 0 // 編譯錯誤 var附加屬性不允許指派方式初始化
+val A.p2: Int = 0 // 編譯錯誤 val附加屬性不允許指派方式初始化
 
 val A.p3: Int
-    get() = field // 編譯錯誤 此處不允許與backing field操作
+    get() = field + 1 // 編譯錯誤 此處不允許與backing field操作
 
 val A.p4: Int
-    get() = 0 // 編譯正確
+    get() = 0 // 編譯正確 val附加屬性
+
+var A.p5: Int
+    get() = 0
+    set(value) {1}  // 編譯正確 此處setter必須宣告 因為var開頭沒有加?都必須有初始化動作
 
 // 以List栗子為例
 val <T> List<T>.lastIndex: Int
