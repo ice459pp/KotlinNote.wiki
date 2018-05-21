@@ -66,3 +66,44 @@ fun main(args: Array<String>) {
 ```
 1. 如果要為主要建構式冠上Visibility Modifiers，需要明確宣告constructor關鍵字
 1. local的變數不能冠上Visibility Modifiers
+
+### Extension Functions
+```kotlin
+fun MutableList<Int>.swap(index1: Int, index2: Int) {
+    val tmp = this[index1] // 'this' corresponds to the list
+    this[index1] = this[index2]
+    this[index2] = tmp
+}
+
+val l = mutableListOf(1, 2, 3)
+l.swap(0, 2) // 'this' inside 'swap()' will hold the value of 'l'
+```
+
+### Extensions are resolved statically
+在此要強調的是(extensions附加函式)是靜態分派(dispatched statically), 以下原文解釋靜態分派
+```
+We would like to emphasize that extension functions are dispatched statically, 
+i.e. they are not virtual by receiver type. 
+This means that the extension function being called is determined 
+by the type of the expression on which the function is invoked, 
+not by the type of the result of evaluating that expression at runtime.
+```
+意思是附加method在被呼叫時看的是```表示式的型態```, 而不是看runtime時預估的結果型態。
+```kotlin
+open class C
+
+class D: C()
+
+fun C.foo() = "c"
+
+fun D.foo() = "d"
+
+fun printFoo(c: C) {
+    println(c.foo())
+}
+
+fun main(args: Array<String>) {
+    printFoo(D()) // 結果印出C類別裡的 "c"
+}
+
+```
