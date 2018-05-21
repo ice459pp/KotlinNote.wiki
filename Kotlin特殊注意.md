@@ -67,7 +67,7 @@ fun main(args: Array<String>) {
 1. 如果要為主要建構式冠上Visibility Modifiers，需要明確宣告constructor關鍵字
 1. local的變數不能冠上Visibility Modifiers
 
-### Extension Functions
+### (Extensions)Extension Functions
 ```kotlin
 fun MutableList<Int>.swap(index1: Int, index2: Int) {
     val tmp = this[index1] // 'this' corresponds to the list
@@ -79,7 +79,7 @@ val l = mutableListOf(1, 2, 3)
 l.swap(0, 2) // 'this' inside 'swap()' will hold the value of 'l'
 ```
 
-### Extensions are resolved statically
+### (Extensions) Extensions are resolved statically
 在此要強調的是(extensions附加函式)是靜態分派(dispatched statically), 以下原文解釋靜態分派
 ```
 We would like to emphasize that extension functions are dispatched statically, 
@@ -107,3 +107,54 @@ fun main(args: Array<String>) {
 }
 
 ```
+
+### (Extensions) member conflict
+若類別內有一method名稱與附加method名稱一樣，在外部呼叫時會先以該類別內的method優先執行。
+以下為例
+
+```kotlin
+class C {
+    fun foo() { println("foo() in class C") }
+}
+
+fun C.foo() { println("foo() by extension") }
+
+fun main(args: Array<String>) {
+    C().foo()  // 印出"foo() in class C"
+}
+```
+
+### (Extensions) Nullable Receiver
+附加method的接收型態可為空 
+以下為例
+```kotlin
+fun Any?.toString(): String {
+    if (this == null) return "null"
+    // after the null check, 'this' is autocast to a non-null type, so the toString() below
+    // resolves to the member function of the Any class
+    return toString()
+}
+```
+
+### (Extensions) Extension Properties
+附加屬性
+```kotlin
+class A {
+}
+
+var A.p1: Int = 0 // 編譯錯誤 附加屬性不允許初始化
+val A.p2: Int = 0 // 編譯錯誤 附加屬性不允許初始化
+
+val A.p3: Int
+    get() = field // 編譯錯誤 此處不允許與backing field操作
+
+val A.p4: Int
+    get() = 0 // 編譯正確
+
+// 以List栗子為例
+val <T> List<T>.lastIndex: Int
+    get() = size - 1 // 編譯正確 但此處不允許與backing field操作
+```
+
+
+
