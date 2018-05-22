@@ -161,4 +161,16 @@ fun demo(strs: Source<CharSequence>) {
     val o3: Source<Any> = strs
 }
 ```
+以下範例為java的<? extends Object>與<? super String>在kotlin中的概念是個什麼樣子
 
+```kotlin
+// 這邊的from: Array<out Any>有點相當於<? extends Object>的概念
+fun copy(from: Array<out Any>, to: Array<Any>) {
+   // ...
+}
+
+// 這邊的dest: Array<in String>有點相當於<? super String>的概念
+fun fill(dest: Array<in String>, value: String) {
+    // ...
+}
+```
