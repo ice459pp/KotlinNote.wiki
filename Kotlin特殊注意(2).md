@@ -217,3 +217,14 @@ fun main(args: Array<String>) {
 ```
 更詳細資訊：
 [Star-projections](https://kotlinlang.org/docs/reference/generics.html#star-projections)
+
+### 泛型用在method
+```kotlin
+fun <T> singletonList(item: T): List<T> {
+    // ...
+}
+
+fun <T> T.basicToString() : String {  // 附加函式
+    // ...
+}
+```
