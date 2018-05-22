@@ -45,3 +45,32 @@ fun main(args: Array<String>) {
 }
 ```
 
+### Sealed Classes封閉類別
+1. 宣告封閉類別可以冠上關鍵字sealed(很類似java的abstract)
+1. 封閉類別可以被繼承，意思是可以擁有多個子類別，但所有子類別必須寫在同一個檔案裡
+1. sealed關鍵字跟abstract關鍵字並存毫無意義
+1. 封閉類別不能實體化
+1. 封閉類別預設建構式為private，若有non-private非私有的建構式會發生錯誤
+1. 繼承封閉類別的子類別，可以放置任意位置，不需要宣告在同一個檔案裏
+
+```kotlin
+sealed class Expr
+data class Const(val number: Double) : Expr()
+data class Sum(val e1: Expr, val e2: Expr) : Expr()
+object NotANumber : Expr()
+
+fun eval(expr: Expr): Double = when(expr) {
+
+    // is Const class
+    is Const -> expr.number
+
+    // is Sum class
+    is Sum -> eval(expr.e1) + eval(expr.e2)
+
+    // is NotANumber
+    NotANumber -> Double.NaN
+
+    // the `else` clause is not required because we've covered all the cases
+}
+
+```
