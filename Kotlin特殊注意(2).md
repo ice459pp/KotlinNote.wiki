@@ -113,14 +113,49 @@ fun demo(strs: Source<String>) {
 1. 此種泛型可以指派給父類型的泛型
 ```kotlin
 interface Source<out T> {
-    fun foo1(t: T) // 編譯錯誤 因為泛型T作用的地點必須在成員"外部"
-    fun foo2(): T  // 編譯正確 因為泛型T作用的地點在method回傳處，屬於method外部而不屬於method內部
+    // 編譯錯誤 因為泛型T作用的地點必須在成員"外部"
+    fun foo1(t: T)
+
+    // 編譯正確 因為泛型T作用的地點在method回傳處，屬於method外部而不屬於method內部
+    fun foo2(): T
 }
 
 fun demo(strs: Source<CharSequence>) {
-    val o1: Source<String> = strs  // 編譯錯誤 CharSequence是String的父類別
-    val o2: Source<CharSequence> = strs // 編譯正確 型態一致
-    val o3: Source<Any> = strs // 編譯正確 CharSequence是Any的子類別
+    // 編譯錯誤 CharSequence是String的父類別
+    val o1: Source<String> = strs
+
+    // 編譯正確 型態一致
+    val o2: Source<CharSequence> = strs
+
+    // 編譯正確 CharSequence是Any的子類別
+    val o3: Source<Any> = strs
+}
+```
+
+### Generics泛型 關鍵字in
+1. in泛型關鍵字在原文解釋為contravariant(逆向協同變化的)
+1. 宣告in的泛型，我們稱此泛型為逆向協同變化型態參數(contravariant type parameter)
+1. 宣告in的泛型，該類別的成員泛型發生的位置是內部(in)，不懂可以看範例
+1. 此種泛型可以指派給子類型的泛型，有轉型的味道
+
+```kotlin
+interface Source<in T> {
+    // 編譯正確 因為泛型T作用的地點必須在成員"內部"
+    fun foo1(t: T)
+
+    // 編譯錯誤 因為泛型T作用的地點在method回傳處，屬於method外部而不屬於method內部
+    fun foo2(): T
+}
+
+fun demo(strs: Source<CharSequence>) {
+    // 編譯正確 CharSequence是String的父類別，有轉型的概念
+    val o1: Source<String> = strs
+
+    // 編譯正確 型態一致
+    val o2: Source<CharSequence> = strs
+
+    // 編譯錯誤 CharSequence是Any的子類別
+    val o3: Source<Any> = strs
 }
 ```
 
