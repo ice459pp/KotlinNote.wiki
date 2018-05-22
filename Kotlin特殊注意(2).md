@@ -74,3 +74,5 @@ fun eval(expr: Expr): Double = when(expr) {
 }
 
 ```
+
+### Generics泛型
