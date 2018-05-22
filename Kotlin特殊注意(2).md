@@ -145,6 +145,9 @@ interface Source<in T> {
 
     // 編譯錯誤 因為泛型T作用的地點在method回傳處，屬於method外部而不屬於method內部
     fun foo2(): T
+
+    // 編譯錯誤 因為泛型T作用的地點在宣告型態處，屬於屬性外部，屬性似乎沒有內部這回事
+    val i: T
 }
 
 fun demo(strs: Source<CharSequence>) {
