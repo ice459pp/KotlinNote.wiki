@@ -174,3 +174,44 @@ fun fill(dest: Array<in String>, value: String) {
     // ...
 }
 ```
+
+### 泛型的星號表示
+看以下例子
+```kotlin
+open class Base {
+}
+
+open class A<out String>: Base() {
+}
+
+open class B<out T: String>: A<T>() {
+    fun get(): T? {
+        return null
+    }
+}
+
+class C<out T: String>: B<T>() {
+
+}
+
+fun main(args: Array<String>) {
+    // 編譯正確
+    B<String>().get()
+
+    // 編譯錯誤 Base代入宣告out的泛型必須是String類別本身或者String的子類別
+    B<Base>().get()
+
+    // 先看原本的B類別 B<out T: String>, 這裡判斷此C實體是不是B實體,
+    // 重點不在判斷實體, 重點在泛型的syntax
+    if (C<String>() is B<out String>) {
+        println("yes C() is B()")
+    }
+
+    // 上面判斷是等價於以下
+    if (C<String>() is B<*>) {
+        println("yes C() is B()")
+    }
+
+}
+
+```
