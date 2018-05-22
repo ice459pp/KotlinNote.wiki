@@ -76,3 +76,51 @@ fun eval(expr: Expr): Double = when(expr) {
 ```
 
 ### Generics泛型
+java與kotlin以下例看差別
+```java
+package item;
+
+// Java
+interface Source<T> {
+    T nextT();
+}
+
+class A {
+    // Java
+    void demo(Source<String> strs) {
+        Source<Object> o1 = strs; // 編譯錯誤 泛型型態不一致
+        Source<String> o2 = strs; // 編譯正確
+    }
+}
+```
+
+```kotlin
+// kotlin
+interface Source<T> {
+    fun nextT(): T
+}
+
+fun demo(strs: Source<String>) {
+    val o: Source<Any> = strs //編譯錯誤 相當於java的泛型型態不一致
+    // 要修正此錯只需在此泛型的定義處宣告out關鍵字
+}
+```
+
+### Generics泛型 關鍵字out
+1. out泛型關鍵字在原文解釋為covariant(協同變化的)
+1. 宣告out的泛型，我們稱此泛型為協同變化型態參數(covariant type parameter)
+1. 宣告out的泛型，該類別的成員泛型發生的位置是外面(out)，不懂可以看範例
+1. 此種泛型可以指派給父類型的泛型
+```kotlin
+interface Source<out T> {
+    fun foo1(t: T) // 編譯錯誤 因為泛型T作用的地點必須在成員"外部"
+    fun foo2(): T  // 編譯正確 因為泛型T作用的地點在method回傳處，屬於method外部而不屬於method內部
+}
+
+fun demo(strs: Source<CharSequence>) {
+    val o1: Source<String> = strs  // 編譯錯誤 CharSequence是String的父類別
+    val o2: Source<CharSequence> = strs // 編譯正確 型態一致
+    val o3: Source<Any> = strs // 編譯正確 CharSequence是Any的子類別
+}
+```
+
