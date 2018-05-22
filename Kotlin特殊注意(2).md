@@ -215,9 +215,5 @@ fun main(args: Array<String>) {
 }
 
 ```
-
-Function<*, String> means Function<in Nothing, String>
-
-Function<Int, *> means Function<Int, out Any?>
-
-Function<*, *> means Function<in Nothing, out Any?>
+更詳細資訊：
+[Star-projections](https://kotlinlang.org/docs/reference/generics.html#star-projections)
