@@ -4,7 +4,7 @@
 1. object後面若要接類別需加上```分號```，後面再指派要實作的類別
 1. object冒號之後若有多個類別需實作，需用```逗號```隔開
 1. object冒號之後若類別是不需要實作的，也須補上大括號{}
-1. object可以當作型態來用，但只限定在local或private
+1. object可以當作型態來用，要存取object裡面的成員，只限定在local或private
 
 以下例子為正常的類別A
 ```kotlin
