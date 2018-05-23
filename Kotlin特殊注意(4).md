@@ -53,7 +53,7 @@ interface B {
 
 fun main(args: Array<String>) {
     // 編譯正確, 冒號後面有多個類別或介面, 需用逗號隔開
-    // 且這個ab可以存取A類別或B類別的成員(若有open的話)
+    // 且這個ab可以存取A類別或B介面的成員(若有open的話)
     val ab = object: A(1), B {
         override fun foo(): String {
             return "some str"
