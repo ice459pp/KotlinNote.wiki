@@ -139,7 +139,7 @@ fun main(args: Array<String>) {
 }
 ```
 
-object當作型態型態, 由內部存取object型態通常要看可視關鍵字private or public
+object當作型態, 由內部存取object型態通常要看可視關鍵字private or public
 ```kotlin
 class A {
 
