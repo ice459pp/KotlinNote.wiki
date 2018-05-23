@@ -194,4 +194,24 @@ fun main(args: Array<String>) {
     println(SomeEnum.MULTIPLY.apply(a, b))
 }
 ```
+### 列舉與泛型
+官方的以下例子是跟泛型做搭配，印出該列舉的定義類
+```kotlin
 
+enum class SomeEnum {
+    // 相加
+    PLUS,
+
+    // 相乘
+    MULTIPLY;
+}
+
+inline fun <reified T : Enum<T>> printAllValues() {
+    // enumValues此為kotlin lib的函式
+    print(enumValues<T>().joinToString { it.name })
+}
+
+fun main(args: Array<String>) {
+    printAllValues<SomeEnum>()
+}
+```
