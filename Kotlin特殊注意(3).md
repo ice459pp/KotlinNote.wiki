@@ -95,7 +95,8 @@ enum class Direction2(val photo: String, var degree: Int) {
 ```
 
 ### Enum 匿名類別
-若類別內有定義抽象方法，每個enum常數都需要實作該抽象方法，我們將實作的區段看作是一個匿名類別
+若Enum內有定義抽象方法，每個enum常數都需要實作該抽象方法，
+我們將實作的區段看作是一個匿名類別
 ```kotlin
 enum class Direction2(val photo: String, var degree: Int) {
     NORTH("http://photo1", 30) {
