@@ -49,3 +49,29 @@ fun main(args: Array<String>) {
     })
 }
 ```
+
+### Enum 列舉類型
+```kotlin
+// 沒有建構式
+enum class Direction1 {
+    NORTH, SOUTH, WEST, EAST
+}
+
+// 有建構式
+enum class Direction2(val photo: String, var degree: Int) {
+    NORTH("http://photo1", 30),
+    SOUTH("http://photo2", 40),
+    WEST("http://photo3", 20),
+    EAST("http://photo4", 50)
+}
+
+fun main(args: Array<String>) {
+    Direction1.NORTH
+
+    // 50
+    Direction2.EAST.degree
+
+    // "http://photo2"
+    Direction2.SOUTH.photo
+}
+```
