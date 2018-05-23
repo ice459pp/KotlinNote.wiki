@@ -219,6 +219,7 @@ fun main(args: Array<String>) {
 [Star-projections](https://kotlinlang.org/docs/reference/generics.html#star-projections)
 
 ### 泛型用在method
+以下為官方例子
 ```kotlin
 fun <T> singletonList(item: T): List<T> {
     // ...
@@ -226,5 +227,22 @@ fun <T> singletonList(item: T): List<T> {
 
 fun <T> T.basicToString() : String {  // 附加函式
     // ...
+}
+```
+
+自我舉例
+```kotlin
+class A {
+    fun<T> foo(i: T): String {
+        return i.toString()
+    }
+}
+
+fun main(args: Array<String>) {
+    // 完整呼叫方式
+    A().foo<Int>(1)
+    
+    // <Int>可省略 因為foo(i: T)的T編譯器就已經知道他是Int
+    A().foo(1)
 }
 ```
