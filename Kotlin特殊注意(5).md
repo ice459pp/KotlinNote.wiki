@@ -54,3 +54,27 @@ fun main(args: Array<String>) {
     }).triggerClick()
 }
 ```
+以上例子也等價於以下例子
+```kotlin
+interface OnClickListener {
+    fun onClick()
+}
+
+class View(l: OnClickListener) {
+    private var listener: OnClickListener = l
+
+    fun triggerClick() {
+        listener.onClick()
+    }
+}
+
+fun main(args: Array<String>) {
+    // 這邊也可以用參數來接OnClickListener的實體，如果object關鍵字有讀懂的話
+    val o = object: OnClickListener {
+        override fun onClick() {
+            println("onClick() trigger")
+        }
+    }
+    View(o).triggerClick()
+}
+```
