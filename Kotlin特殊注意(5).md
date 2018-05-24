@@ -1,4 +1,4 @@
-### Delegation委派機制
+### Java Delegation委派機制 在Kotlin中怎麼呈現
 一個介面的內部成員或者抽象類別的抽象方法，可以委派給其他類別去實作
 以下例子舉例Android畫面上view中的setOnClickListener
 ```kotlin
