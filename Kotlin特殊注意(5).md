@@ -100,3 +100,23 @@ fun main(args: Array<String>) {
     View(baseImp).onClick()
 }
 ```
+以上例子也等於以下例子，加上object的用法而已
+```kotlin
+interface OnClickListener {
+    fun onClick()
+}
+
+// 透過by關鍵字 這樣子的寫法 代表委派給View類別處理
+class View(l: OnClickListener): OnClickListener by l
+
+fun main(args: Array<String>) {
+    // 透過object達到內部類別的實作
+    val baseImp = object: OnClickListener {
+        override fun onClick() {
+            println("onClick() trigger")
+        }
+    }
+    // 既然View已經被OnClickListener委派, 可直接存取介面的成員
+    View(baseImp).onClick()
+}
+```
