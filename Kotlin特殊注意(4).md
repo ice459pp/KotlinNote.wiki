@@ -173,3 +173,131 @@ fun main(args: Array<String>) {
     a.foo3()
 }
 ```
+
+### Object declarations物件宣告式
+1. 物件宣告式可以做為```Singleton```使用
+1. 物件宣告式跟物件表達式不同，物件表達式的object可以被指派
+1. 物件宣告式初始化在kotlin中屬於```安全執行緒```
+1. 物件宣告式不能在local區間使用(例如method的內部)
+1. 物件宣告式不能巢狀一個物件宣告式或者```non-inner```的類別
+1. 物件宣告式可以在類別內使用，搭配關鍵是companion，這種用法稱為```伴隨物件```
+
+以下例子為Singleton用法：
+```kotlin
+object A {
+    fun registerReceiver() {
+        println("register receiver")
+    }
+    
+    fun unregisterReceiver() {
+        println("unregister receiver")
+    }
+}
+
+fun main(args: Array<String>) {
+    // 類別直接呼叫
+    A.registerReceiver()
+    A.unregisterReceiver()
+    
+}
+```
+以下範例為Companion object伴隨物件使用
+```kotlin
+class A {
+    companion object Factory {
+        fun init() = A()
+    }
+
+    fun registerReceiver() {
+        println("register receiver")
+    }
+
+    fun unregisterReceiver() {
+        println("unregister receiver")
+    }
+}
+
+fun main(args: Array<String>) {
+    // 編譯錯誤 非Singleton
+    A.registerReceiver()
+
+    // 編譯正確
+    val a1 = A.Factory.init()
+
+    // 編譯正確 等價於A.Factory.init()
+    val a2 = A.init()
+}
+```
+伴隨物件也有可能沒有名字，以下範例
+```kotlin
+class A {
+    companion object {
+        fun init() = A()
+    }
+
+    fun registerReceiver() {
+        println("register receiver")
+    }
+
+    fun unregisterReceiver() {
+        println("unregister receiver")
+    }
+}
+
+fun main(args: Array<String>) {
+    // 編譯錯誤 非Singleton
+//    A.registerReceiver()
+
+    // 編譯正確 但沒名字的伴隨物件用Companion字取代
+    val a1 = A.Companion.init()
+
+    // 編譯正確 等價於A.Companion.init()
+    val a2 = A.init()
+}
+```
+伴隨物件內部的成員看似Java的static靜態成員，但實質上他們有各自的物件實體，
+而且伴隨物件又回到了```物件表示式第1點```的觀念
+物件表示式第一點：object關鍵字可視為一個```實體```，主要工作負責接收需要```實作類別的實體```
+只不過加上了companion這個關鍵字罷了
+以下例子
+```kotlin
+class A {
+
+    // 重要觀念是: 這裏其實就看出object接收的實體是B<A>介面，
+    // 但又因為有companion關鍵字
+    // 所以當A.Companion時就已經取得了B<A>實體
+    // 或者A時就已經取得了B<A>實體
+    companion object: B<A> {
+        override fun getInstance(): A {
+            return A()
+        }
+    }
+
+    fun registerReceiver() {
+        println("register receiver")
+    }
+
+    fun unregisterReceiver() {
+        println("unregister receiver")
+    }
+}
+
+interface B<T> {
+    fun getInstance(): T
+}
+
+fun main(args: Array<String>) {
+
+    // print true, B<A>伴隨著A.Companion
+    println("${A.Companion is B<A>}")
+
+    // print true, B<A>伴隨著A
+    println("${A is B<A>}")
+
+    // 編譯正確
+    val a1 = A.Companion.getInstance()
+
+    // 編譯正確 等價於A.Companion.getInstance()
+    val a2 = A.getInstance()
+}
+```
