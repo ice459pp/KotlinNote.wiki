@@ -78,3 +78,24 @@ fun main(args: Array<String>) {
     View(o).triggerClick()
 }
 ```
+以下例子是kotlin中的```by```關鍵字，委派時常用到
+```kotlin
+interface OnClickListener {
+    fun onClick()
+}
+
+class ListenerImp: OnClickListener {
+    override fun onClick() {
+        println("onClick() trigger")
+    }
+}
+
+// 透過by關鍵字 這樣子的寫法 代表委派給View類別處理
+class View(l: OnClickListener): OnClickListener by l
+
+fun main(args: Array<String>) {
+    val baseImp = ListenerImp()
+    // 既然View已經被OnClickListener委派, 可直接存取介面的成員
+    View(baseImp).onClick()
+}
+```
