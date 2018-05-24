@@ -139,7 +139,7 @@ fun main(args: Array<String>) {
 }
 ```
 
-object當作型態, 由內部存取object型態通常要看可視關鍵字private or public
+object當作型態, 由內部object內部的成員通常要看可視關鍵字private or public
 ```kotlin
 class A {
 
@@ -154,10 +154,22 @@ class A {
     fun foo3() {
         // 編譯失敗 因foo1()未宣告為private，預設public 所以回傳Any
         foo1().x
+        
+        // foo1()的回傳類型是Any
+        println("foo1() is Any : " + "${foo1() is Any}")
 
         // 編譯正確 因宣告為private 所以回傳的物件可以存取object內的x屬性
         foo2().x
+
+        // foo2()的回傳類型是Any
+        println("foo2() is Any : " + "${foo2() is Any}")
     }
 
+}
+
+fun main(args: Array<String>) {
+    val a = A()
+
+    a.foo3()
 }
 ```
