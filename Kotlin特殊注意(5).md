@@ -78,7 +78,8 @@ fun main(args: Array<String>) {
     View(o).triggerClick()
 }
 ```
-以下例子是kotlin中的```by```關鍵字，委派時常用到
+以上例子也等價於以下例子
+kotlin中的```by```關鍵字，委派時常用到
 ```kotlin
 interface OnClickListener {
     fun onClick()
