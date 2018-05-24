@@ -96,7 +96,7 @@ class View(l: OnClickListener): OnClickListener by l
 
 fun main(args: Array<String>) {
     val baseImp = ListenerImp()
-    // 既然View已經被OnClickListener委派, 可直接存取介面的成員
+    // 既然OnClickListener委派給View, View可直接存取介面的成員
     View(baseImp).onClick()
 }
 ```
@@ -116,7 +116,7 @@ fun main(args: Array<String>) {
             println("onClick() trigger")
         }
     }
-    // 既然View已經被OnClickListener委派, 可直接存取介面的成員
+    // 既然OnClickListener委派給View, View可直接存取介面的成員
     View(baseImp).onClick()
 }
 ```
