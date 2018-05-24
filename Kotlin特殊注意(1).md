@@ -157,7 +157,7 @@ var A.p5: Int
     get() = 0
     set(value) {1}  // 編譯正確 此處setter必須宣告 因為var開頭沒有加?都必須有初始化動作
 
-// 以List栗子為例
+// 以List例子為例
 val <T> List<T>.lastIndex: Int
     get() = size - 1 // 編譯正確 但此處不允許與backing field操作
 ```
