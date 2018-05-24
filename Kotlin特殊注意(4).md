@@ -301,3 +301,6 @@ fun main(args: Array<String>) {
     val a2 = A.getInstance()
 }
 ```
+
+如同剛剛所言，若希望伴隨物件產生的實體不是物件實體而是靜態的
+可以宣告關鍵字@JvmStatic
