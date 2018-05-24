@@ -1,1 +1,56 @@
-空白
+### Delegation委派機制
+一個介面的內部成員或者抽象類別的抽象方法，可以委派給其他類別去實作
+以下例子舉例Android畫面上view中的setOnClickListener
+```kotlin
+interface OnClickListener {
+    fun onClick()
+}
+
+class ListenerImp: OnClickListener {
+    override fun onClick() {
+        println("onClick() trigger")
+    }
+}
+
+class View(l: OnClickListener) {
+    private var listener: OnClickListener = l
+
+    fun triggerClick() {
+        listener.onClick()
+    }
+}
+
+fun main(args: Array<String>) {
+    val baseImp = ListenerImp()
+    // 這裡的View(listener)有點像是Android的View.setOnClickListener(listener)
+    // triggerClick()在這裡模擬點擊時觸發該onClick() method
+    // 介面OnClickListener的onClick委派給View的triggerClick()去執行
+    View(baseImp).triggerClick()
+}
+```
+以上的例子也可以等價於以下例子，只是不用再宣告新的類別來實作介面
+```kotlin
+interface OnClickListener {
+    fun onClick()
+}
+
+// ListenerImp類別刪除
+
+class View(l: OnClickListener) {
+    private var listener: OnClickListener = l
+
+    fun triggerClick() {
+        listener.onClick()
+    }
+}
+
+fun main(args: Array<String>) {
+    // 透過匿名內部類別object關鍵字取得OnClickListener的實體
+    View(object : OnClickListener {
+        override fun onClick() {
+            println("onClick() trigger")
+        }
+
+    }).triggerClick()
+}
+```
