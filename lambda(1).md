@@ -7,6 +7,7 @@ fun main(args: Array<String>) {
          24
     }
 
+    // Jeff is 24 years old.
     println(result)
 
 }
@@ -19,6 +20,4 @@ class User(val name: String) {
         return "${this.name} is ${method()} years old."
     }
 }
-
-
 ```
