@@ -125,8 +125,29 @@ fun main(args: Array<String>) {
 1. 請問m2(...)點點點裡面應該有幾個參數，答案應該要選3個，自身2個加上外部Int的一個
 1. 請問m2.invoke(...)點點點裡面應該有幾個參數，其實答案同上一個
 
+### lambda的最後一個參數
+kotlin裡面的function type的lambda實體有個慣例，如果實體的參數為最後一個參數或是只有一個參數，
+那麼我們可以把他移動到外部，請見以下例子，四個寫法都是等價的
+```kotlin
+fun foo(x: Int, m: (Int) -> Int) {
 
+}
 
+fun main(args: Array<String>) {
+    foo(1, {i -> 2})
+
+    // 因為只有一個參數 ->指派的符號甚至可以省略
+    foo(1, {2})
+    
+    foo(1) {
+        i -> 2
+    }
+    
+    foo(1) {
+        2
+    }
+}
+```
 
 
 
