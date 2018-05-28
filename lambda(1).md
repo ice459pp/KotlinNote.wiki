@@ -155,9 +155,37 @@ fun foo(m: (Int) -> Int) {
 }
 
 fun main(args: Array<String>) {
-    // 以下兩個寫法都是等價的
-    foo() { 2 }
-    foo { 2 }
+    // 以下四個寫法都是等價的
+    foo({
+        i -> 2
+    })
+
+    foo({
+        2
+    })
+
+    foo {
+        i -> 2
+    }
+
+    foo {
+        2
+    }
+}
+```
+
+還可以內部呼叫it替代字
+表示it就是那個被省略的i
+```kotlin
+fun foo(m: (Int) -> Unit) {
+    m.invoke(2)
+}
+
+fun main(args: Array<String>) {
+    foo {
+        // print 2
+        print(it)
+    }
 }
 ```
 
