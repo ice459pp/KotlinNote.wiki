@@ -173,8 +173,8 @@ fun main(args: Array<String>) {
     }
 }
 ```
-
-還可以內部呼叫it替代字
+如果函式裡面就只有一個function type
+此時還可以內部呼叫```it```替代字
 表示it就是那個被省略的i
 ```kotlin
 fun foo(m: (Int) -> Unit) {
