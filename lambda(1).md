@@ -213,3 +213,22 @@ class User(val name: String) {
     }
 }
 ```
+
+### 匿名函式anonymous function
+1. 匿名函式也可以用來表達一個function type的實體
+1. 匿名函式開頭用fun定義，但沒名字
+以下範例
+```kotlin
+fun foo(m: (Int) -> Unit) {
+    m.invoke(2)
+}
+
+fun main(args: Array<String>) {
+    // 我們在foo內部定義了一個匿名函式，也達成了function type的實體
+    // 可觀察到fun是沒有名稱的例如fun method(), 這裡是fun()
+    foo(fun(x: Int) {
+        val result = x + 1
+        println(result)
+    })
+}
+```
