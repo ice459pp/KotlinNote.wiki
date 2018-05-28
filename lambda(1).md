@@ -232,3 +232,8 @@ fun main(args: Array<String>) {
     })
 }
 ```
+以後又舉一例，兩句語法做的事情是等價的
+```kotlin
+val sum: Int.(Int) -> Int = { other -> plus(other) } 
+val sum = fun Int.(other: Int): Int = this + other
+```
