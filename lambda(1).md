@@ -148,6 +148,18 @@ fun main(args: Array<String>) {
     }
 }
 ```
+以下例子是函式裡面就只有一個function type，那麼省略的可以更多
+```kotlin
+fun foo(m: (Int) -> Int) {
+
+}
+
+fun main(args: Array<String>) {
+    // 以下兩個寫法都是等價的
+    foo() { 2 }
+    foo { 2 }
+}
+```
 
 
 
