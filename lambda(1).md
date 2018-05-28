@@ -189,8 +189,7 @@ fun main(args: Array<String>) {
 }
 ```
 
-
-
+以下根據以上所學的，隨意又舉個例子
 ```kotlin
 fun main(args: Array<String>) {
     val user = User("Jeff")
