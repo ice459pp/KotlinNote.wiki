@@ -83,6 +83,51 @@ fun main(args: Array<String>) {
     println("result = $result")
 }
 ```
+### lambda表示式
+1. 前面提到過，此表示式可以用來表達一個函式型態(function type)的實體
+1. lambda表示式實體內容的最後一行，是回傳值function type的回傳值，這很重要
+1. lambda表示式可以往回推想function type長什麼樣子
+以下範例做練習
+```kotlin
+// 以下這兩個表示式是等價的, x+y當作回傳值回傳
+val sum = { x: Int, y: Int -> x + y }
+val sum: (Int, Int) -> Int = { x: Int, y: Int -> x + y }
+
+// 以下m表示式可以等同m1與m2，但m1內部的lambda參數實際上有3個，m2實際上只有2個
+val m = {x1: Int, x2: Int, x3: Int -> x1 + x2 - x3}
+val m1: (Int, Int, Int) -> Int = m
+val m2: Int.(Int, Int) -> Int = m
+
+```
+m2還是不懂，再看以下例子
+根據m2原本的function type為Int.(Int, Int) -> Int
+所以lambda表示式裡面基本上就只有兩個參數在運作
+以下三個println做的事情都是等價的，第三個println
+可能比較接近原本兩個參數要表達的內容
+```kotlin
+val m2: Int.(Int, Int) -> Int = {
+    x1, x2->
+    x1 + x2
+}
+
+fun main(args: Array<String>) {
+    // 以下編譯執行都是正確且等價的
+    println(m2(1, 2, 3))
+    println(m2.invoke(1, 2, 3))
+    println(1.m2(2, 3))
+}
+
+```
+
+若有一考題出了val m2: Int.(Int, Int) -> Int
+
+1. 請問m2的真正參數有幾個: 答案應該選擇2個。
+1. 請問m2(...)點點點裡面應該有幾個參數，答案應該要選3個，自身2個加上外部Int的一個
+1. 請問m2.invoke(...)點點點裡面應該有幾個參數，其實答案同上一個
+
+
+
+
 
 
 ```kotlin
