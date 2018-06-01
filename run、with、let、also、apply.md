@@ -44,7 +44,7 @@ class MyClass {    
 }
 ```
 
-method name
+方法
 接收
 傳參
 返回
